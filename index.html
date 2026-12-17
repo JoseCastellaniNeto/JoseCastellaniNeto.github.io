@@ -1,0 +1,202 @@
+<!doctype html>
+<html lang="en" data-type="service" data-radius="soft" data-buttons="solid" data-motion>
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<title>José Castellani Neto: talent acquisition with data and AI</title>
+<meta name="description" content="Senior talent acquisition consultant hiring tech, data, AI and strategic roles across Latin America, and building AI agents for recruiting.">
+<meta property="og:type" content="website">
+<meta property="og:title" content="José Castellani Neto: talent acquisition with data and AI">
+<meta property="og:description" content="Recruiting across Latin America, run on data and AI agents.">
+<meta property="og:image" content="share.jpg">
+<meta name="twitter:card" content="summary_large_image">
+<link rel="icon" href="favicon.svg" type="image/svg+xml">
+<meta name="theme-color" content="#ffffff">
+<!-- <link rel="canonical" href="https://JoseCastellaniNeto.github.io/"> -->
+<meta name="site-kind" content="other">
+<meta name="page-type" content="service">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Newsreader:opsz,wght@6..72,400..700&family=Hanken+Grotesk:wght@400..600&display=swap" rel="stylesheet">
+<link rel="stylesheet" href="assets/system.css">
+<link rel="stylesheet" href="assets/motion/motion.css">
+<link rel="stylesheet" href="assets/layout/layout.css">
+<style>
+:root {
+  --p-bg: #ffffff; --p-surface: #f3f3f3; --p-ink: #232323; --p-muted: #686868;
+  --p-accent: #a1ffcb; --p-accent-ink: #232323; --p-action: #232323; --p-action-ink: #ffffff;
+  --p-inv-bg: #232323; --p-inv-surface: #303030; --p-inv-ink: #ffffff; --p-inv-muted: #a4a4a4;
+  --p-inv-accent: #a1ffcb; --p-inv-accent-ink: #232323; --p-inv-action: #a1ffcb; --p-inv-action-ink: #232323;
+  --font-display: "Newsreader", Georgia, serif;
+  --font-text: "Hanken Grotesk", system-ui, sans-serif;
+  --display-weight: 400;
+  --display-tracking: -0.018em;
+  --display-tracking-xl: -0.025em;
+  --ly-scale: 1.06;
+}
+/* page CSS: the agent window in the hero (a visual) */
+.agent { height: 100%; display: flex; flex-direction: column; background: var(--p-surface); border-radius: var(--r-lg); padding: 24px; gap: 16px; overflow: hidden; }
+.agent__bar { display: flex; align-items: center; gap: 10px; font-size: 14px; color: var(--p-muted); }
+.agent__bar img { width: 22px; height: 22px; }
+.agent__bar b { color: var(--p-ink); font-weight: 500; }
+.agent__live { margin-left: auto; display: inline-flex; align-items: center; gap: 6px; background: var(--p-accent); color: var(--p-accent-ink); border-radius: 99px; padding: 4px 10px; font-weight: 500; }
+.agent__live::before { content: ""; width: 7px; height: 7px; border-radius: 50%; background: currentColor; animation: agent-dot 2.4s ease-in-out infinite; }
+.agent__stages { display: grid; grid-template-columns: repeat(4, 1fr); gap: 8px; }
+.agent__stage { background: var(--p-bg); border-radius: var(--r-md); padding: 12px; font-size: 13px; color: var(--p-muted); border: 1px solid transparent; transition: border-color .3s, color .3s; }
+.agent__stage b { display: block; color: var(--p-ink); font-size: 15px; font-weight: 500; margin-bottom: 2px; }
+.agent__stage.is-on { border-color: var(--p-ink); color: var(--p-ink); }
+.agent__log { list-style: none; margin: 0; padding: 0; display: flex; flex-direction: column; gap: 8px; flex: 1; }
+.agent__log li { flex: 1; }
+.agent__log li { display: flex; align-items: center; gap: 12px; background: var(--p-bg); border-radius: var(--r-md); padding: 14px 16px; font-size: 15px; color: var(--p-muted); transition: color .4s; }
+.agent__log li.is-done { color: var(--p-ink); }
+.agent__log li:not(.is-done) img { filter: grayscale(1); opacity: .6; }
+.agent__log li img { width: 24px; height: 24px; flex: none; }
+.agent__log li span { margin-left: auto; font-size: 13px; color: var(--p-muted); }
+.agent__log li.is-done span::before { content: "✓ "; color: var(--p-ink); }
+@keyframes agent-dot { 50% { opacity: .35; } }
+@media (prefers-reduced-motion: reduce) { .agent__live::before { animation: none; } .agent__log li { opacity: 1; } }
+@media (max-width: 767px) { .agent__stages { display: none; } .agent { padding: 16px; gap: 10px; } .agent__log li { padding: 10px 12px; font-size: 14px; } .agent__log li:nth-child(n+3) { display: none; } }
+@media (max-width: 479px) { .nm-mid { display: none; } }
+@media (max-width: 379px) { .nav .nav__bar .nav__actions { display: none !important; } }
+@media (max-width: 767px) { main > section:not(.hero) { min-height: calc(100svh - 56px); } }
+@media (min-width: 768px) { .pillars .card { min-height: 340px; justify-content: flex-end; } }
+.pillars .card > img { width: 40px; height: 40px; margin-bottom: auto; }
+.chips { list-style: none; padding: 0; margin: var(--s-3) 0 0; display: flex; flex-wrap: wrap; gap: 6px; }
+.chips li { background: var(--p-accent); color: var(--p-accent-ink); border-radius: 99px; padding: 4px 10px; font-size: 14px; font-weight: 500; }
+#hiring .pillars .card { justify-content: flex-start; }
+.regions { margin-top: var(--s-6); font-size: 18px; color: var(--p-inv-muted); }
+#hiring .card { background: var(--p-inv-surface); border-color: transparent; color: var(--p-inv-ink); }
+#hiring .card h3 { font: var(--display-weight) 28px/1.15 var(--font-display); letter-spacing: var(--display-tracking); }
+#hiring .card p { color: var(--p-inv-ink); }
+#hiring .card .chips { margin-top: auto; }
+.tools { margin-top: var(--s-6) !important; display: flex; flex-wrap: wrap; gap: 12px; list-style: none; padding: 0; margin: 0; }
+.tools li { display: inline-flex; align-items: center; gap: 8px; background: var(--p-bg); border-radius: 99px; padding: 8px 14px 8px 10px; font-size: 15px; }
+.tools img { width: 22px; height: 22px; }
+</style>
+<script>document.documentElement.classList.add('m-enter');setTimeout(()=>document.documentElement.classList.add('m-enter-done'),700)</script>
+</head>
+<body>
+<!-- deal: service · palette white-mint-tiles (a white ground with a mint accent reads as a clean, data-minded profile, not an HR brochure) · newsreader · hero split (--has ui: the AI recruiting agent window) · nav-centre · footer-dark · close-type (close-photo redealt: no portrait yet) · surface-pairs · solid · mark stack -->
+<a class="skip-link" href="#main">Skip to content</a>
+<header class="nav nav--centre">
+  <div class="wrap nav__bar">
+    <a class="nav__logo" href="#top"><span class="mark" data-mark="stack" aria-hidden="true"></span>José <span class="nm-mid">Castellani </span>Neto</a>
+    <nav class="nav__links" aria-label="Main">
+      <div class="nav__item"><a class="nav__link" href="#practice">Practice</a></div>
+      <div class="nav__item"><a class="nav__link" href="#hiring">Hiring</a></div>
+      <div class="nav__item"><a class="nav__link" href="#projects">Projects</a></div>
+    </nav>
+    <div class="nav__actions">
+      <a class="btn btn--primary" href="https://www.linkedin.com/in/josecneto2/">Connect on LinkedIn</a>
+    </div>
+    <button class="nav__toggle" type="button" aria-expanded="false" aria-label="Menu"><svg width="18" height="18" viewBox="0 0 18 18" aria-hidden="true"><path d="M2 5h14M2 13h14" stroke="currentColor" stroke-width="1.6" stroke-linecap="round"/></svg></button>
+  </div>
+</header>
+
+<main id="main">
+  <section class="hero hero--split" id="top" data-enter aria-labelledby="hero-h">
+    <div class="wrap"><div class="hero-text grid hero__grid">
+      <div class="hero__text span-5">
+        <p class="hero__kicker"><span class="dot" aria-hidden="true"></span>Sr Talent Acquisition Consultant at DiDi | 99</p>
+        <h1 id="hero-h">Hiring across LatAm, run on data and AI</h1>
+        <p class="hero__lead">I'm José. I hire engineers, data and AI talent and strategic leaders across Latin America, and I build the AI agents and dashboards behind the hiring. Today at DiDi | 99.</p>
+        <div class="btn-row"><a class="btn btn--primary" href="https://www.linkedin.com/in/josecneto2/">Connect on LinkedIn</a><a class="btn btn--secondary" href="#hiring">See what I hire</a></div>
+      </div>
+      <div class="hero__media span-6 start-7">
+        <div class="agent" aria-label="An AI recruiting agent working through a search">
+          <div class="agent__bar"><img src="assets/icons/claude-code.svg" alt=""><b>Recruiting agent</b> built in Claude Code<span class="agent__live">Working</span></div>
+          <div class="agent__stages">
+            <div class="agent__stage is-on"><b>Sourcing</b>LinkedIn Recruiter</div>
+            <div class="agent__stage"><b>ATS</b>Profile registered</div>
+            <div class="agent__stage"><b>Outreach</b>Messages sent</div>
+            <div class="agent__stage"><b>Interview</b>Slot booked</div>
+          </div>
+          <ol class="agent__log">
+            <li><img src="assets/icons/linkedin.svg" alt="">Boolean search for a Machine Learning Engineer, São Paulo<span>sourcing</span></li>
+            <li><img src="assets/icons/google-sheets.svg" alt="">Shortlist checked against the role's must-haves<span>screen</span></li>
+            <li><img src="assets/icons/claude-code.svg" alt="">Candidate messages drafted in Portuguese and Spanish<span>outreach</span></li>
+            <li><img src="assets/icons/tableau.svg" alt="">Time-to-hire and pipeline numbers refreshed<span>report</span></li>
+          </ol>
+        </div>
+      </div>
+    </div></div>
+  </section>
+
+  <section class="section ground-surface" id="practice" aria-labelledby="practice-h" style="--h: 1">
+    <div class="wrap">
+      <div class="section-head"><h2 id="practice-h">Tech hiring, data and AI. <span class="muted">One practice, built over fifteen years.</span></h2></div>
+      <div class="grid pillars">
+        <article class="card span-4"><img src="assets/icons/linkedin.svg" alt=""><h3>Tech and strategic hiring</h3><p>Software, data, machine learning and AI roles for EPAM, Escalate and CAST, and senior searches up to Strategy Director at DiDi. A psychologist by training, recruiting since 2011.</p></article>
+        <article class="card span-4"><img src="assets/icons/tableau.svg" alt=""><h3>Data</h3><p>Talent databases in SQL and Tableau, with live KPIs, SLAs and time-to-hire for the leadership. ATS governance in iCIMS, SAP SuccessFactors and Zoho Recruit.</p></article>
+        <article class="card span-4"><img src="assets/icons/claude-code.svg" alt=""><h3>AI</h3><p>I lead global AI automation projects for talent acquisition at DiDi, and I built an AI recruiting agent that sources, registers, messages and schedules in the background.</p></article>
+      </div>
+      <ul class="tools" aria-label="Tools I work with">
+        <li><img src="assets/icons/claude-code.svg" alt="">Claude Code</li>
+        <li><img src="assets/icons/tableau.svg" alt="">Tableau</li>
+        <li><img src="assets/icons/linkedin.svg" alt="">LinkedIn Recruiter</li>
+        <li><img src="assets/icons/sql.svg" alt="">SQL</li>
+        <li><img src="assets/icons/google-sheets.svg" alt="">Google Sheets</li>
+        <li><img class="ic-ink" src="assets/icons/github.svg" alt="">GitHub</li>
+      </ul>
+    </div>
+  </section>
+
+
+  <section class="section ground-inverse" id="hiring" aria-labelledby="hiring-h" style="--h: 1">
+    <div class="wrap">
+      <div class="section-head"><h2 id="hiring-h">The roles I hire. <span class="muted">Tech, AI and strategy, across nine countries.</span></h2></div>
+      <div class="grid pillars">
+        <article class="card span-4"><h3>Technology</h3><p>Software engineers, SAP consultants and IT roles, sourced with Boolean search on LinkedIn Recruiter.</p><ul class="chips"><li>Software</li><li>SAP</li><li>IT</li></ul></article>
+        <article class="card span-4"><h3>Data and AI</h3><p>Data analysts, data scientists, machine learning and AI engineers, for product teams and AI delivery projects.</p><ul class="chips"><li>Data</li><li>Machine learning</li><li>AI</li><li>Virtual reality</li></ul></article>
+        <article class="card span-4"><h3>Strategic and business</h3><p>From Sales Executive to Strategy Director, plus customer experience in Spanish, reporting to LatAm and China leadership.</p><ul class="chips"><li>Strategy</li><li>Sales</li><li>CX</li></ul></article>
+      </div>
+      <p class="regions">Brazil · Mexico · Colombia · Argentina · United States · Eastern Europe · China · Egypt</p>
+    </div>
+  </section>
+
+  <section class="section ground-surface" id="projects" aria-labelledby="projects-h" style="--h: 1">
+    <div class="wrap">
+      <div class="section-head"><h2 id="projects-h">Three AI agents in daily use. <span class="muted">All built with Claude Code.</span></h2></div>
+      <div class="grid pillars">
+        <article class="card span-4"><img src="assets/icons/claude-code.svg" alt=""><h3>AI recruiting agent</h3><p>Built with Claude Code at DiDi. It works like an extension of the recruiter: sourcing, ATS registration, candidate messages and interview scheduling, and it learns from its own mistakes.</p></article>
+        <article class="card span-4"><img src="assets/icons/google-sheets.svg" alt=""><h3>Lastro</h3><p>A personal dashboard that reads a live spreadsheet and computes its own statistics each time it opens. Built and maintained with Claude.</p></article>
+        <article class="card span-4"><img class="ic-ink" src="assets/icons/github.svg" alt=""><h3>A team of agents</h3><p>Thirteen Claude Code skills, each a specialist, coordinated by one lead agent, with hooks that guard the data and push every change here to GitHub.</p></article>
+      </div>
+    </div>
+  </section>
+
+</main>
+
+<footer class="footer footer--dark ground-inverse closing" id="contact" aria-labelledby="close-h">
+  <div class="wrap">
+    <div class="closing__cta close--type">
+      <div class="section-head"><h2 id="close-h">Hiring tech and AI talent in Latin America?</h2></div>
+      <a class="btn btn--primary btn--xl" href="https://www.linkedin.com/in/josecneto2/">Connect on LinkedIn<svg class="m-arrow" viewBox="0 0 12 12" aria-hidden="true"><path class="m-arrow__stem" d="M1 6h8"/><path class="m-arrow__head" d="M4.5 2.5 8 6l-3.5 3.5"/></svg></a>
+    </div>
+    <div class="closing__links">
+      <div class="grid">
+        <div class="span-6 stack-5">
+          <a class="nav__logo" href="#top"><span class="mark" data-mark="stack" aria-hidden="true"></span>José Castellani Neto</a>
+          <p class="footer__lede">São Paulo and Campinas, Brazil.</p>
+        </div>
+        <div class="span-3 start-7 footer__col"><h4>Profile</h4><ul><li><a href="#practice">Practice</a></li><li><a href="#hiring">Hiring</a></li><li><a href="#projects">Projects</a></li></ul></div>
+        <div class="span-3 footer__col"><h4>Elsewhere</h4><ul><li><a href="https://www.linkedin.com/in/josecneto2/">LinkedIn</a></li><li><a href="https://github.com/JoseCastellaniNeto">GitHub</a></li></ul></div>
+      </div>
+      <div class="footer__legal"><span>&copy; 2026 José Castellani Neto</span><span>Tool marks belong to their owners.</span></div>
+    </div>
+  </div>
+</footer>
+<script>
+/* the agent window: one stage and one log line light up in turn, a 3 s loop; it rests under reduced motion */
+(() => {
+  if (matchMedia('(prefers-reduced-motion: reduce)').matches) return;
+  const st = [...document.querySelectorAll('.agent__stage')], lg = [...document.querySelectorAll('.agent__log li')];
+  let i = 0; const tick = () => { st.forEach((s, k) => s.classList.toggle('is-on', k === i)); lg.forEach((l, k) => l.classList.toggle('is-done', k <= i)); i = (i + 1) % st.length; };
+  tick(); setInterval(tick, 3000);
+})();
+</script>
+<script type="module" src="assets/system.js"></script>
+<script type="module" src="assets/motion/motion.js"></script>
+<script type="module" src="assets/layout/layout.js"></script>
+</body>
+</html>
